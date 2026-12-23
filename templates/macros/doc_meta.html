@@ -1,16 +1,16 @@
 {# Document metadata macros #}
 
 {# Status badge — inline, no self:: dependency #}
-{% macro status_badge(status, lang) %}
+{% component doc_meta.status_badge(status, lang) %}
 {% if status %}
 <span class="status-badge status-badge--{{ status }}">
   {{ trans(key="status_" ~ status, lang=lang) | default(value=status) }}
 </span>
 {% endif %}
-{% endmacro %}
+{% endcomponent doc_meta.status_badge %}
 
 {# Meta bar with status, date, updated — inlines badge to avoid self:: #}
-{% macro meta_bar(page, lang) %}
+{% component doc_meta.meta_bar(page, lang) %}
 {% if page.extra.status or page.date or page.extra.updated %}
 <div class="doc-meta">
   {% if page.extra.status %}
@@ -26,10 +26,10 @@
   {% endif %}
 </div>
 {% endif %}
-{% endmacro %}
+{% endcomponent doc_meta.meta_bar %}
 
 {# Breadcrumb #}
-{% macro breadcrumb(page, lang) %}
+{% component doc_meta.breadcrumb(page, lang) %}
 {% if page.ancestors %}
 <nav class="breadcrumb" aria-label="Breadcrumb">
   <a href="/">{{ trans(key="breadcrumb_home", lang=lang) | default(value="Übersicht") }}</a>
@@ -44,4 +44,4 @@
   <span>{{ page.title }}</span>
 </nav>
 {% endif %}
-{% endmacro %}
+{% endcomponent doc_meta.breadcrumb %}

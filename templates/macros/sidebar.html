@@ -1,5 +1,5 @@
 {# Sidebar navigation — built from config.extra.nav_sections #}
-{% macro sidebar_nav(current_path, lang) %}
+{% component sidebar.sidebar_nav(current_path, lang, @config) %}
 <nav class="sidebar" id="sidebar" aria-label="Navigation">
   <div class="sidebar__brand">
     <a href="/">
@@ -16,7 +16,7 @@
     </a>
     {% if config.extra.nav_sections %}
       {% for item in config.extra.nav_sections %}
-        <a class="sidebar__link{% if current_path is starting_with(item.path) %} is-active{% endif %}" href="{{ item.path }}">
+        <a class="sidebar__link{% if current_path is starting_with(pat=item.path) %} is-active{% endif %}" href="{{ item.path }}">
           {% if item.icon %}<span class="sidebar__icon">{{ item.icon }}</span>{% endif %}
           {{ trans(key=item.key, lang=lang) | default(value=item.key) }}
         </a>
@@ -29,4 +29,4 @@
     </button>
   </div>
 </nav>
-{% endmacro %}
+{% endcomponent sidebar.sidebar_nav %}

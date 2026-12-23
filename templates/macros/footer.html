@@ -1,5 +1,5 @@
 {# Multi-column footer with brandmark, nav, and copyright #}
-{% macro site_footer(lang) %}
+{% component footer.site_footer(lang, @config) %}
 <footer class="site-footer">
   <div class="site-footer__brand">
     <p class="site-footer__wordmark">
@@ -38,4 +38,4 @@
     {{ trans(key="footer_copyright", lang=lang) | default(value="Alle Rechte vorbehalten.") }}
   </p>
 </footer>
-{% endmacro %}
+{% endcomponent footer.site_footer %}

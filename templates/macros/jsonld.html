@@ -1,13 +1,13 @@
 {# ---- Organization — every page ---- #}
-{% macro organization() %}
+{% component jsonld.organization(@config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "{{ config.base_url | trim_end_matches(pat='/') }}/#organization",
+  "@id": "{{ config.base_url | trim_end(pat='/') }}/#organization",
   "name": "{{ config.extra.org_name | default(value='Die Zukunft') }}",
-  "url": "{{ config.base_url | trim_end_matches(pat='/') }}",
-  "logo": "{{ config.base_url | trim_end_matches(pat='/') }}/favicon.svg",
+  "url": "{{ config.base_url | trim_end(pat='/') }}",
+  "logo": "{{ config.base_url | trim_end(pat='/') }}/favicon.svg",
   "email": "{{ config.extra.contact_email | default(value='') }}",
   "address": {
     "@type": "PostalAddress",
@@ -16,25 +16,25 @@
   }
 }
 </script>
-{% endmacro %}
+{% endcomponent jsonld.organization %}
 
 {# ---- WebSite — every page ---- #}
-{% macro website(lang) %}
+{% component jsonld.website(lang, @config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "{{ config.base_url | trim_end_matches(pat='/') }}/#website",
+  "@id": "{{ config.base_url | trim_end(pat='/') }}/#website",
   "name": "{{ config.extra.org_name | default(value='Die Zukunft') }} — {{ config.extra.org_subtitle | default(value='Kollektiv') }}",
-  "url": "{{ config.base_url | trim_end_matches(pat='/') }}",
+  "url": "{{ config.base_url | trim_end(pat='/') }}",
   "inLanguage": "{{ lang }}",
-  "publisher": { "@id": "{{ config.base_url | trim_end_matches(pat='/') }}/#organization" }
+  "publisher": { "@id": "{{ config.base_url | trim_end(pat='/') }}/#organization" }
 }
 </script>
-{% endmacro %}
+{% endcomponent jsonld.website %}
 
 {# ---- WebPage — every page ---- #}
-{% macro webpage(title, description, url, lang) %}
+{% component jsonld.webpage(title, description, url, lang, @config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,14 +43,14 @@
   "description": {{ description | json_encode() | safe }},
   "url": {{ url | json_encode() | safe }},
   "inLanguage": "{{ lang }}",
-  "isPartOf": { "@id": "{{ config.base_url | trim_end_matches(pat='/') }}/#website" },
-  "publisher": { "@id": "{{ config.base_url | trim_end_matches(pat='/') }}/#organization" }
+  "isPartOf": { "@id": "{{ config.base_url | trim_end(pat='/') }}/#website" },
+  "publisher": { "@id": "{{ config.base_url | trim_end(pat='/') }}/#organization" }
 }
 </script>
-{% endmacro %}
+{% endcomponent jsonld.webpage %}
 
 {# ---- BreadcrumbList — content pages ---- #}
-{% macro breadcrumb(title, url, lang) %}
+{% component jsonld.breadcrumb(title, url, lang, @config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,7 +60,7 @@
       "@type": "ListItem",
       "position": 1,
       "name": "{{ trans(key='breadcrumb_home', lang=lang) | default(value='Übersicht') }}",
-      "item": "{{ config.base_url | trim_end_matches(pat='/') }}/"
+      "item": "{{ config.base_url | trim_end(pat='/') }}/"
     },
     {
       "@type": "ListItem",
@@ -71,4 +71,4 @@
   ]
 }
 </script>
-{% endmacro %}
+{% endcomponent jsonld.breadcrumb %}
