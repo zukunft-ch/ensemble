@@ -1,11 +1,10 @@
-{% import "macros/icons.html" as icons %}
 <!DOCTYPE html>
 <html lang="{{ lang | default(value='de') }}" {% if config.extra.theme_default | default(value='light') == 'dark' %}data-theme="dark"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ page.title | default(value=section.title | default(value=config.title)) }}{% endblock %} — {{ config.extra.org_name }}</title>
-  <meta name="description" content="{% block description %}{{ page.description | default(value=section.description | default(value=config.description)) }}{% endblock %}">
+  <title>{% block title %}{{ page?.title | default(value=section?.title | default(value=config.title)) }}{% endblock %} — {{ config.extra.org_name }}</title>
+  <meta name="description" content="{% block description %}{{ page?.description | default(value=section?.description | default(value=config.description)) }}{% endblock %}">
 
   {# Early dark-mode script to prevent flash #}
   <script>
@@ -37,13 +36,13 @@
     </div>
     <div class="sidebar__nav">
       <a class="sidebar__link{% if current_path == '/' %} is-active{% endif %}" href="/">
-        <span class="sidebar__icon">{{ icons::icon(name="home") }}</span>
+        <span class="sidebar__icon">{{ <icons.icon name="home" /> }}</span>
         {{ trans(key="nav_home", lang=lang) | default(value="Übersicht") }}
       </a>
       {% if config.extra.nav_sections %}
         {% for item in config.extra.nav_sections %}
-          <a class="sidebar__link{% if current_path is starting_with(item.path) %} is-active{% endif %}" href="{{ item.path }}">
-            {% if item.icon %}<span class="sidebar__icon">{{ icons::icon(name=item.icon) }}</span>{% endif %}
+          <a class="sidebar__link{% if current_path is starting_with(pat=item.path) %} is-active{% endif %}" href="{{ item.path }}">
+            {% if item.icon %}<span class="sidebar__icon">{{ <icons.icon name={item.icon} /> }}</span>{% endif %}
             {{ trans(key=item.key, lang=lang) | default(value=item.key) }}
           </a>
         {% endfor %}

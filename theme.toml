@@ -1,7 +1,7 @@
 name = "ensemble"
 description = "A clean, document-oriented Zola theme for governance, associations, and collectives. Sidebar navigation, long-form prose, status badges, and PDF/hash verification."
 license = "MIT"
-min_version = "0.19.0"
+min_version = "0.23.0"
 demo = "https://collective.die-zukunft.ch"
 
 [author]
